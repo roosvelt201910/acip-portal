@@ -102,6 +102,34 @@ $router->get('/eventos', function() {
     $controller->index();
 });
 
+// Galería Institucional (Estilo Facebook)
+$router->get('/galeria', function() {
+    require APP_PATH . '/Controllers/GaleriaController.php';
+    $controller = new GaleriaController();
+    $controller->index();
+});
+
+$router->post('/galeria/reaccionar', function() {
+    require APP_PATH . '/Controllers/GaleriaController.php';
+    $controller = new GaleriaController();
+    $controller->react();
+});
+
+$router->post('/galeria/comentar', function() {
+    require APP_PATH . '/Controllers/GaleriaController.php';
+    $controller = new GaleriaController();
+    $controller->comment();
+});
+
+$router->get('/galeria/captcha', function() {
+    require APP_PATH . '/Controllers/GaleriaController.php';
+    $controller = new GaleriaController();
+    $controller->captcha();
+});
+    $controller = new EventosController();
+    $controller->index();
+});
+
 // Programas de estudio
 $router->get('/programas', function() {
     require APP_PATH . '/Controllers/ProgramasController.php';

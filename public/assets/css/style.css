@@ -2762,3 +2762,143 @@ ul {
 .slider-dots .dot.active {
     transform: scale(1.25);
 }
+
+/* ============================================
+   NOTICIAS DESTACADAS - ESTILO TAILWIND BLOG 01
+   ============================================ */
+.noticias-destacadas .noticia-card {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 440px !important;
+    position: relative !important;
+}
+
+.noticias-destacadas .noticia-card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.12) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.noticias-destacadas .noticia-image {
+    position: relative !important;
+    width: 100% !important;
+    height: 215px !important;
+    min-height: 215px !important;
+    overflow: hidden !important;
+    background: #f1f5f9 !important;
+}
+
+.noticias-destacadas .noticia-image::after {
+    display: none !important;
+}
+
+.noticias-destacadas .noticia-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.noticias-destacadas .noticia-card:hover .noticia-image img {
+    transform: scale(1.06) !important;
+}
+
+.noticias-destacadas .noticia-categoria {
+    position: absolute !important;
+    top: 14px !important;
+    left: 14px !important;
+    background: var(--color-primary, #991b1b) !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    padding: 5px 12px !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18) !important;
+    z-index: 2 !important;
+}
+
+.noticias-destacadas .noticia-content {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 22px 24px 24px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    color: #1e293b !important;
+    text-align: left !important;
+}
+
+.noticias-destacadas .noticia-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+}
+
+.noticias-destacadas .noticia-meta .meta-pill {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    padding: 4px 10px !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+.noticias-destacadas .noticia-content h3 {
+    color: #0f172a !important;
+    font-size: 1.18rem !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    margin-bottom: 10px !important;
+    text-shadow: none !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+.noticias-destacadas .noticia-card:hover .noticia-content h3 {
+    color: var(--color-primary, #991b1b) !important;
+}
+
+.noticias-destacadas .noticia-content p {
+    color: #64748b !important;
+    font-size: 0.93rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 18px !important;
+    text-shadow: none !important;
+    flex: 1 !important;
+}
+
+.noticias-destacadas .noticia-content .read-more {
+    align-self: flex-start !important;
+    background: transparent !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    color: var(--color-primary, #991b1b) !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    transition: gap 0.25s ease, color 0.25s ease !important;
+}
+
+.noticias-destacadas .noticia-content .read-more:hover {
+    gap: 10px !important;
+    color: var(--color-primary-dark, #7f1d1d) !important;
+}
