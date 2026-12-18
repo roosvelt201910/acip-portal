@@ -2902,3 +2902,111 @@ ul {
     gap: 10px !important;
     color: var(--color-primary-dark, #7f1d1d) !important;
 }
+
+/* ============================================
+   3D SOCIAL ICONS DESIGN (FOOTER)
+   ============================================ */
+.footer .social-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 18px !important;
+    margin-top: 22px !important;
+    padding-left: 6px !important;
+}
+
+.footer .social-links a {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    background: #2b3445 !important;
+    color: #ffffff !important;
+    font-size: 18px !important;
+    text-decoration: none !important;
+    transform: rotate(-25deg) skew(20deg) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease !important;
+    box-shadow: -8px 8px 12px rgba(0, 0, 0, 0.45) !important;
+    border-radius: 4px !important;
+}
+
+.footer .social-links a::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 6px !important;
+    left: -10px !important;
+    height: 100% !important;
+    width: 10px !important;
+    background: #1a202c !important;
+    transform: rotate(0deg) skewY(-45deg) !important;
+    transition: background 0.35s ease !important;
+}
+
+.footer .social-links a::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: -10px !important;
+    left: -5px !important;
+    height: 10px !important;
+    width: 100% !important;
+    background: #151a24 !important;
+    transform: rotate(0deg) skewX(-45deg) !important;
+    transition: background 0.35s ease !important;
+}
+
+.footer .social-links a:hover {
+    transform: rotate(-25deg) skew(20deg) translate(8px, -10px) !important;
+    box-shadow: -18px 18px 22px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Brand colors on hover */
+.footer .social-links a:has(.fa-facebook-f):hover {
+    background: #1877f2 !important;
+}
+.footer .social-links a:has(.fa-facebook-f):hover::before {
+    background: #0d5bbd !important;
+}
+.footer .social-links a:has(.fa-facebook-f):hover::after {
+    background: #1266d4 !important;
+}
+
+.footer .social-links a:has(.fa-instagram):hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) !important;
+}
+.footer .social-links a:has(.fa-instagram):hover::before {
+    background: #a31559 !important;
+}
+.footer .social-links a:has(.fa-instagram):hover::after {
+    background: #c21d6b !important;
+}
+
+.footer .social-links a:has(.fa-youtube):hover {
+    background: #ff0000 !important;
+}
+.footer .social-links a:has(.fa-youtube):hover::before {
+    background: #b30000 !important;
+}
+.footer .social-links a:has(.fa-youtube):hover::after {
+    background: #cc0000 !important;
+}
+
+.footer .social-links a:has(.fa-x-twitter):hover {
+    background: #0f1419 !important;
+}
+.footer .social-links a:has(.fa-x-twitter):hover::before {
+    background: #000000 !important;
+}
+.footer .social-links a:has(.fa-x-twitter):hover::after {
+    background: #050709 !important;
+}
+
+.footer .social-links a:has(.fa-tiktok):hover {
+    background: #010101 !important;
+}
+.footer .social-links a:has(.fa-tiktok):hover::before {
+    background: #25f4ee !important;
+}
+.footer .social-links a:has(.fa-tiktok):hover::after {
+    background: #fe2c55 !important;
+}
