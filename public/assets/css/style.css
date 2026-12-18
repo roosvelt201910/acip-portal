@@ -2728,3 +2728,37 @@ ul {
         font-size: 16px;
     }
 }
+
+/* ============================================
+   MICRO-INTERACCIONES Y DINAMISMO
+   ============================================ */
+.btn:active {
+    transform: scale(0.97);
+}
+
+.programa-card,
+.noticia-card,
+.evento-item,
+.acceso-card,
+.why-card,
+.enlace-card {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.programa-card:hover,
+.noticia-card:hover,
+.evento-item:hover,
+.acceso-card:hover,
+.why-card:hover,
+.enlace-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+.slider-dots .dot {
+    transition: transform 0.25s ease, background-color 0.25s ease, width 0.25s ease;
+}
+
+.slider-dots .dot.active {
+    transform: scale(1.25);
+}

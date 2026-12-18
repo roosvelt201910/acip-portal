@@ -146,6 +146,29 @@ document.addEventListener('DOMContentLoaded', function () {
         // Start auto-play
         startAutoPlay();
 
+        // Pause autoplay on hover for better readability
+        const heroSlider = document.querySelector('.hero-slider');
+        if (heroSlider) {
+            heroSlider.addEventListener('mouseenter', () => {
+                if (autoPlayInterval) clearInterval(autoPlayInterval);
+            });
+            heroSlider.addEventListener('mouseleave', () => {
+                resetAutoPlay();
+            });
+        }
+
+        // Keyboard navigation for hero slider
+        document.addEventListener('keydown', (e) => {
+            if (totalSlides <= 1) return;
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+                resetAutoPlay();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+                resetAutoPlay();
+            }
+        });
+
     }
 
     // ============================================
@@ -441,21 +464,22 @@ document.addEventListener('DOMContentLoaded', function () {
         rootMargin: '0px 0px -50px 0px'
     };
 
-    const observer = new IntersectionObserver(function (entries) {
+    const observer = new IntersectionObserver(function (entries, obs) {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.style.opacity = '1';
                 entry.target.style.transform = 'translateY(0)';
+                obs.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
-    // Observar elementos con animación
-    const animatedElements = document.querySelectorAll('.noticia-card, .programa-card, .evento-item, .acceso-card');
-    animatedElements.forEach(el => {
+    // Observar elementos con animación y stagger sutil
+    const animatedElements = document.querySelectorAll('.section-header, .noticia-card, .programa-card, .evento-item, .acceso-card, .why-card, .enlace-card');
+    animatedElements.forEach((el, index) => {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = `opacity 0.55s ease ${(index % 4) * 0.08}s, transform 0.55s ease ${(index % 4) * 0.08}s`;
         observer.observe(el);
     });
 
