@@ -115,6 +115,7 @@
                                 </li>
                             <?php endif; ?>
                         <?php endforeach; ?>
+                        <li><a href="<?= url('/galeria') ?>">Galería</a></li>
                     </ul>
                 </div>
             </div>

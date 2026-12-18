@@ -1,4 +1,4 @@
-<?php require APP_PATH . '/Views/layouts/header.php'; ?>
+<?php ob_start(); ?>
 
 <style>
 .fb-gallery-page {
@@ -786,4 +786,7 @@ async function submitGalleryComment(e, postId) {
 }
 </script>
 
-<?php require APP_PATH . '/Views/layouts/footer.php'; ?>
+<?php
+$content = ob_get_clean();
+require APP_PATH . '/Views/layouts/main.php';
+?>
