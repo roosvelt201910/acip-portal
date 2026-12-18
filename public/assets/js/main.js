@@ -92,18 +92,9 @@ document.addEventListener('DOMContentLoaded', function () {
             // Let's try simple translateX on the container if it holds slides side-by-side
             // OR toggle active classes if it's a fade slider.
 
-            // Safer approach for undefined HTML structure:
-            // Just toggle active class on slides if they are absolute
+            // Toggle active class so CSS opacity transition handles the fade
             slides.forEach((slide, index) => {
-                if (index === currentIndex) {
-                    slide.style.display = 'block';
-                    slide.style.opacity = '1';
-                    slide.classList.add('active');
-                } else {
-                    slide.style.display = 'none';
-                    slide.style.opacity = '0';
-                    slide.classList.remove('active');
-                }
+                slide.classList.toggle('active', index === currentIndex);
             });
 
             // Update dots

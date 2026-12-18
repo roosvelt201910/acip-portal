@@ -288,8 +288,9 @@ iframe {
     }
 
     .hero-slider {
-        height: clamp(280px, 55vh, 420px);
-        min-height: 280px;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 400px;
     }
 
     .slide-content {
@@ -391,8 +392,9 @@ iframe {
     }
 
     .hero-slider {
-        height: clamp(240px, 50vh, 340px);
-        min-height: 240px;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 320px;
     }
 
     .slider-prev,
