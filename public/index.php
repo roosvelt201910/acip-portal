@@ -126,9 +126,6 @@ $router->get('/galeria/captcha', function() {
     $controller = new GaleriaController();
     $controller->captcha();
 });
-    $controller = new EventosController();
-    $controller->index();
-});
 
 // Programas de estudio
 $router->get('/programas', function() {
