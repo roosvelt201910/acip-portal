@@ -7,8 +7,8 @@ class AdminGaleriaController {
     private $db;
 
     public function __construct() {
-        requireAuth();
         $this->db = Database::getInstance();
+        if (!isAuthenticated()) redirect(url('admin/login'));
         $this->ensureTable();
     }
 
