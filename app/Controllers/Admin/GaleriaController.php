@@ -61,7 +61,7 @@ class AdminGaleriaController {
         }
 
         $allowed = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-        $uploadedCount = 0;
+        $uploadedFiles = [];
 
         foreach ($files['name'] as $i => $origName) {
             if (empty($origName) || $files['error'][$i] !== UPLOAD_ERR_OK) {
@@ -73,20 +73,19 @@ class AdminGaleriaController {
             }
             $filename = 'galeria_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
             if (move_uploaded_file($files['tmp_name'][$i], $uploadDir . $filename)) {
-                $this->db->query(
-                    "INSERT INTO galeria_posts (titulo, descripcion, imagen, activo) VALUES (?, ?, ?, 1)",
-                    [$titulo, $descripcion, $filename]
-                );
-                $uploadedCount++;
+                $uploadedFiles[] = $filename;
             }
         }
 
-        if ($uploadedCount === 0) {
+        if (empty($uploadedFiles)) {
             $_SESSION['error'] = 'No se pudo subir ninguna imagen válida (JPG, PNG, WEBP, GIF).';
         } else {
-            $_SESSION['success'] = $uploadedCount === 1
-                ? 'Publicación agregada a la galería.'
-                : "$uploadedCount publicaciones agregadas a la galería.";
+            $imagenValue = count($uploadedFiles) === 1 ? $uploadedFiles[0] : json_encode($uploadedFiles);
+            $this->db->query(
+                "INSERT INTO galeria_posts (titulo, descripcion, imagen, activo) VALUES (?, ?, ?, 1)",
+                [$titulo, $descripcion, $imagenValue]
+            );
+            $_SESSION['success'] = 'Publicación agregada a la galería.';
         }
         redirect(url('admin/galeria'));
     }
@@ -103,9 +102,15 @@ class AdminGaleriaController {
     public function delete($id) {
         $post = $this->db->fetchOne("SELECT id, imagen FROM galeria_posts WHERE id = ?", [(int)$id]);
         if ($post) {
-            $filePath = PUBLIC_PATH . '/uploads/galeria/' . $post['imagen'];
-            if (is_file($filePath)) {
-                @unlink($filePath);
+            $imagenes = json_decode($post['imagen'], true);
+            if (!is_array($imagenes)) {
+                $imagenes = [$post['imagen']];
+            }
+            foreach ($imagenes as $img) {
+                $filePath = PUBLIC_PATH . '/uploads/galeria/' . $img;
+                if (is_file($filePath)) {
+                    @unlink($filePath);
+                }
             }
             $this->db->query("DELETE FROM galeria_posts WHERE id = ?", [(int)$id]);
             $_SESSION['success'] = 'Publicación eliminada.';

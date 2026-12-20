@@ -519,8 +519,23 @@
                             <?php endif; ?>
                         </div>
 
-                        <div class="fb-post-media" onclick="openFbLightbox('<?= url('uploads/galeria/' . e($post['imagen'])) ?>')">
-                            <img src="<?= url('uploads/galeria/' . e($post['imagen'])) ?>" alt="<?= e($post['titulo']) ?>" loading="lazy">
+                        <?php
+                        $imagenes = json_decode($post['imagen'], true);
+                        if (!is_array($imagenes)) $imagenes = [$post['imagen']];
+                        $imgCount = count($imagenes);
+                        $gridCols = $imgCount === 1 ? '1fr' : '1fr 1fr';
+                        ?>
+                        <div class="fb-post-media" style="display: grid; grid-template-columns: <?= $gridCols ?>; gap: 3px; background: #e4e6eb; max-height: none;">
+                            <?php foreach (array_slice($imagenes, 0, 4) as $idx => $img): ?>
+                                <div style="position: relative; overflow: hidden; cursor: pointer; <?= ($imgCount === 3 && $idx === 0) ? 'grid-column: span 2;' : '' ?>" onclick="openFbLightbox('<?= url('uploads/galeria/' . e($img)) ?>')">
+                                    <img src="<?= url('uploads/galeria/' . e($img)) ?>" alt="<?= e($post['titulo']) ?>" loading="lazy" style="width: 100%; height: <?= $imgCount === 1 ? '460px' : '240px' ?>; object-fit: cover; display: block;">
+                                    <?php if ($idx === 3 && $imgCount > 4): ?>
+                                        <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.55); color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center;">
+                                            +<?= $imgCount - 4 ?>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endforeach; ?>
                         </div>
 
                         <div class="fb-stats-bar">

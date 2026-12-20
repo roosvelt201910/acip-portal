@@ -330,8 +330,21 @@
     <?php else: ?>
         <div class="posts-grid">
             <?php foreach ($posts as $post): ?>
+                <?php
+                $imagenes = json_decode($post['imagen'], true);
+                if (!is_array($imagenes)) $imagenes = [$post['imagen']];
+                $firstImg = $imagenes[0] ?? '';
+                $imgCount = count($imagenes);
+                ?>
                 <div class="post-item-card">
-                    <img src="<?= url('uploads/galeria/' . e($post['imagen'])) ?>" alt="<?= e($post['titulo']) ?>" style="width: 100%; height: 180px; object-fit: cover;">
+                    <div style="position: relative;">
+                        <img src="<?= url('uploads/galeria/' . e($firstImg)) ?>" alt="<?= e($post['titulo']) ?>" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <?php if ($imgCount > 1): ?>
+                            <span style="position: absolute; top: 10px; right: 10px; background: rgba(15,23,42,0.78); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;">
+                                <i class="fas fa-images"></i> <?= $imgCount ?> fotos
+                            </span>
+                        <?php endif; ?>
+                    </div>
                     <div style="padding: 14px; flex: 1; display: flex; flex-direction: column;">
                         <h3 style="margin: 0 0 6px; font-size: 1rem; color: #0f172a;"><?= e($post['titulo']) ?></h3>
                         <p style="font-size: 12.5px; color: #64748b; margin: 0 0 12px; flex: 1;"><?= e(mb_substr($post['descripcion'] ?? '', 0, 90)) ?></p>
