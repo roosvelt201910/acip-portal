@@ -43,7 +43,7 @@ class AdminGaleriaController {
 
     public function store() {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            redirect('admin/galeria');
+            redirect(url('admin/galeria'));
         }
 
         $titulo = trim($_POST['titulo'] ?? '');
@@ -51,7 +51,7 @@ class AdminGaleriaController {
 
         if ($titulo === '' || empty($_FILES['imagen']['name'])) {
             $_SESSION['error'] = 'El título y la imagen son obligatorios.';
-            redirect('admin/galeria');
+            redirect(url('admin/galeria'));
         }
 
         $uploadDir = PUBLIC_PATH . '/uploads/galeria/';
@@ -63,13 +63,13 @@ class AdminGaleriaController {
         $allowed = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
         if (!in_array($ext, $allowed, true)) {
             $_SESSION['error'] = 'Formato de imagen no permitido. Usa JPG, PNG, WEBP o GIF.';
-            redirect('admin/galeria');
+            redirect(url('admin/galeria'));
         }
 
         $filename = 'galeria_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
         if (!move_uploaded_file($_FILES['imagen']['tmp_name'], $uploadDir . $filename)) {
             $_SESSION['error'] = 'No se pudo subir la imagen.';
-            redirect('admin/galeria');
+            redirect(url('admin/galeria'));
         }
 
         $this->db->query(
@@ -78,7 +78,7 @@ class AdminGaleriaController {
         );
 
         $_SESSION['success'] = 'Publicación agregada a la galería.';
-        redirect('admin/galeria');
+        redirect(url('admin/galeria'));
     }
 
     public function toggle($id) {
@@ -87,7 +87,7 @@ class AdminGaleriaController {
             $nuevoEstado = $post['activo'] ? 0 : 1;
             $this->db->query("UPDATE galeria_posts SET activo = ? WHERE id = ?", [$nuevoEstado, (int)$id]);
         }
-        redirect('admin/galeria');
+        redirect(url('admin/galeria'));
     }
 
     public function delete($id) {
@@ -100,6 +100,6 @@ class AdminGaleriaController {
             $this->db->query("DELETE FROM galeria_posts WHERE id = ?", [(int)$id]);
             $_SESSION['success'] = 'Publicación eliminada.';
         }
-        redirect('admin/galeria');
+        redirect(url('admin/galeria'));
     }
 }
