@@ -259,12 +259,12 @@
             </div>
 
             <div>
-                <label class="modern-label">Imagen *</label>
+                <label class="modern-label">Imágenes * (puedes seleccionar varias)</label>
                 <div class="drop-zone" id="dropZone">
-                    <input type="file" name="imagen" id="inputImagen" accept="image/*" required style="display: none;">
+                    <input type="file" name="imagenes[]" id="inputImagen" accept="image/*" multiple required style="display: none;">
                     <div class="drop-zone-icon"><i class="fas fa-images"></i></div>
-                    <div class="drop-zone-text">Arrastra y suelta tu imagen aquí</div>
-                    <div class="drop-zone-sub">o haz clic para seleccionar (JPG, PNG, WEBP, GIF)</div>
+                    <div class="drop-zone-text">Arrastra y suelta tus imágenes aquí</div>
+                    <div class="drop-zone-sub">o haz clic para seleccionar una o varias (JPG, PNG, WEBP, GIF)</div>
                     <div class="drop-zone-file" id="dropZoneFile">
                         <span id="dropZoneFileName"></span>
                         <button type="button" id="clearImageBtn" style="background: none; border: none; color: #991b1b; cursor: pointer; font-weight: 700;">✕</button>
@@ -303,11 +303,10 @@
                 <span id="previewDescripcion" style="color: #475569;">Aquí aparecerá la descripción de tu publicación...</span>
             </div>
 
-            <div class="preview-fb-media">
-                <img id="previewImg" src="" alt="Vista previa">
+            <div class="preview-fb-media" id="previewMediaBox" style="flex-wrap: wrap; gap: 4px;">
                 <div class="preview-fb-placeholder" id="previewPlaceholder">
                     <i class="far fa-image fa-2x" style="margin-bottom: 8px; display: block;"></i>
-                    La imagen aparecerá aquí
+                    Las imágenes aparecerán aquí
                 </div>
             </div>
 
@@ -371,7 +370,7 @@
     const inputDescripcion = document.getElementById('inputDescripcion');
     const previewTitulo = document.getElementById('previewTitulo');
     const previewDescripcion = document.getElementById('previewDescripcion');
-    const previewImg = document.getElementById('previewImg');
+    const previewMediaBox = document.getElementById('previewMediaBox');
     const previewPlaceholder = document.getElementById('previewPlaceholder');
 
     inputTitulo.addEventListener('input', () => {
@@ -382,18 +381,32 @@
         previewDescripcion.textContent = inputDescripcion.value.trim() || 'Aquí aparecerá la descripción de tu publicación...';
     });
 
-    function handleFile(file) {
-        if (!file || !file.type.startsWith('image/')) return;
-        dropZoneFileName.textContent = file.name;
+    function handleFiles(fileList) {
+        const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+        if (files.length === 0) return;
+
+        dropZoneFileName.textContent = files.length === 1
+            ? files[0].name
+            : `${files.length} imágenes seleccionadas`;
         dropZoneFile.style.display = 'flex';
 
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            previewImg.src = e.target.result;
-            previewImg.style.display = 'block';
-            previewPlaceholder.style.display = 'none';
-        };
-        reader.readAsDataURL(file);
+        previewMediaBox.querySelectorAll('img.preview-thumb').forEach(el => el.remove());
+        previewPlaceholder.style.display = 'none';
+
+        files.forEach(file => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = 'preview-thumb';
+                img.style.display = 'block';
+                img.style.width = files.length === 1 ? '100%' : 'calc(50% - 2px)';
+                img.style.height = files.length === 1 ? '280px' : '150px';
+                img.style.objectFit = 'cover';
+                previewMediaBox.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        });
     }
 
     dropZone.addEventListener('click', (e) => {
@@ -401,7 +414,7 @@
     });
 
     inputImagen.addEventListener('change', () => {
-        if (inputImagen.files.length > 0) handleFile(inputImagen.files[0]);
+        if (inputImagen.files.length > 0) handleFiles(inputImagen.files);
     });
 
     dropZone.addEventListener('dragover', (e) => {
@@ -418,7 +431,7 @@
         dropZone.classList.remove('drag-over');
         if (e.dataTransfer.files.length > 0) {
             inputImagen.files = e.dataTransfer.files;
-            handleFile(e.dataTransfer.files[0]);
+            handleFiles(e.dataTransfer.files);
         }
     });
 
@@ -426,8 +439,7 @@
         e.stopPropagation();
         inputImagen.value = '';
         dropZoneFile.style.display = 'none';
-        previewImg.style.display = 'none';
-        previewImg.src = '';
+        previewMediaBox.querySelectorAll('img.preview-thumb').forEach(el => el.remove());
         previewPlaceholder.style.display = 'block';
     });
 })();

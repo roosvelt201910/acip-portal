@@ -49,8 +49,9 @@ class AdminGaleriaController {
         $titulo = trim($_POST['titulo'] ?? '');
         $descripcion = trim($_POST['descripcion'] ?? '');
 
-        if ($titulo === '' || empty($_FILES['imagen']['name'])) {
-            $_SESSION['error'] = 'El título y la imagen son obligatorios.';
+        $files = $_FILES['imagenes'] ?? null;
+        if ($titulo === '' || empty($files['name'][0])) {
+            $_SESSION['error'] = 'El título y al menos una imagen son obligatorios.';
             redirect(url('admin/galeria'));
         }
 
@@ -59,25 +60,34 @@ class AdminGaleriaController {
             mkdir($uploadDir, 0755, true);
         }
 
-        $ext = strtolower(pathinfo($_FILES['imagen']['name'], PATHINFO_EXTENSION));
         $allowed = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-        if (!in_array($ext, $allowed, true)) {
-            $_SESSION['error'] = 'Formato de imagen no permitido. Usa JPG, PNG, WEBP o GIF.';
-            redirect(url('admin/galeria'));
+        $uploadedCount = 0;
+
+        foreach ($files['name'] as $i => $origName) {
+            if (empty($origName) || $files['error'][$i] !== UPLOAD_ERR_OK) {
+                continue;
+            }
+            $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
+            if (!in_array($ext, $allowed, true)) {
+                continue;
+            }
+            $filename = 'galeria_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+            if (move_uploaded_file($files['tmp_name'][$i], $uploadDir . $filename)) {
+                $this->db->query(
+                    "INSERT INTO galeria_posts (titulo, descripcion, imagen, activo) VALUES (?, ?, ?, 1)",
+                    [$titulo, $descripcion, $filename]
+                );
+                $uploadedCount++;
+            }
         }
 
-        $filename = 'galeria_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
-        if (!move_uploaded_file($_FILES['imagen']['tmp_name'], $uploadDir . $filename)) {
-            $_SESSION['error'] = 'No se pudo subir la imagen.';
-            redirect(url('admin/galeria'));
+        if ($uploadedCount === 0) {
+            $_SESSION['error'] = 'No se pudo subir ninguna imagen válida (JPG, PNG, WEBP, GIF).';
+        } else {
+            $_SESSION['success'] = $uploadedCount === 1
+                ? 'Publicación agregada a la galería.'
+                : "$uploadedCount publicaciones agregadas a la galería.";
         }
-
-        $this->db->query(
-            "INSERT INTO galeria_posts (titulo, descripcion, imagen, activo) VALUES (?, ?, ?, 1)",
-            [$titulo, $descripcion, $filename]
-        );
-
-        $_SESSION['success'] = 'Publicación agregada a la galería.';
         redirect(url('admin/galeria'));
     }
 
