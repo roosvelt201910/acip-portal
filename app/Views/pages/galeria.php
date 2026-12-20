@@ -526,8 +526,12 @@
                         $gridCols = $imgCount === 1 ? '1fr' : '1fr 1fr';
                         ?>
                         <div class="fb-post-media" style="display: grid; grid-template-columns: <?= $gridCols ?>; gap: 3px; background: #e4e6eb; max-height: none;">
+                            <?php
+                            $allUrls = array_map(fn($im) => url('uploads/galeria/' . $im), $imagenes);
+                            $urlsJson = htmlspecialchars(json_encode($allUrls), ENT_QUOTES, 'UTF-8');
+                            ?>
                             <?php foreach (array_slice($imagenes, 0, 4) as $idx => $img): ?>
-                                <div style="position: relative; overflow: hidden; cursor: pointer; <?= ($imgCount === 3 && $idx === 0) ? 'grid-column: span 2;' : '' ?>" onclick="openFbLightbox('<?= url('uploads/galeria/' . e($img)) ?>')">
+                                <div style="position: relative; overflow: hidden; cursor: pointer; <?= ($imgCount === 3 && $idx === 0) ? 'grid-column: span 2;' : '' ?>" onclick="openFbLightbox(<?= $urlsJson ?>, <?= $idx ?>)">
                                     <img src="<?= url('uploads/galeria/' . e($img)) ?>" alt="<?= e($post['titulo']) ?>" loading="lazy" style="width: 100%; height: <?= $imgCount === 1 ? '460px' : '240px' ?>; object-fit: cover; display: block;">
                                     <?php if ($idx === 3 && $imgCount > 4): ?>
                                         <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.55); color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center;">
@@ -635,9 +639,12 @@
 </section>
 
 <!-- Lightbox -->
-<div class="fb-lightbox" id="fbLightbox" onclick="closeFbLightbox()">
+<div class="fb-lightbox" id="fbLightbox" onclick="if(event.target === this) closeFbLightbox()">
     <button type="button" class="fb-lightbox-close" onclick="closeFbLightbox()"><i class="fas fa-times"></i></button>
+    <button type="button" id="fbLightboxPrev" onclick="prevFbPhoto(event)" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.18); color: #fff; border: none; width: 48px; height: 48px; border-radius: 50%; font-size: 20px; cursor: pointer; display: none;"><i class="fas fa-chevron-left"></i></button>
     <img id="fbLightboxImg" src="" alt="Vista ampliada">
+    <button type="button" id="fbLightboxNext" onclick="nextFbPhoto(event)" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.18); color: #fff; border: none; width: 48px; height: 48px; border-radius: 50%; font-size: 20px; cursor: pointer; display: none;"><i class="fas fa-chevron-right"></i></button>
+    <div id="fbLightboxCounter" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: #fff; background: rgba(0,0,0,0.6); padding: 4px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; display: none;"></div>
 </div>
 
 <script>
@@ -651,14 +658,51 @@ const fbEmojiMap = {
     angry: { emoji: '😡', label: 'Me enoja' }
 };
 
-function openFbLightbox(src) {
-    document.getElementById('fbLightboxImg').src = src;
+let fbLightboxImages = [];
+let fbLightboxIndex = 0;
+
+function updateFbLightbox() {
+    document.getElementById('fbLightboxImg').src = fbLightboxImages[fbLightboxIndex];
+    const hasMany = fbLightboxImages.length > 1;
+    document.getElementById('fbLightboxPrev').style.display = hasMany ? 'block' : 'none';
+    document.getElementById('fbLightboxNext').style.display = hasMany ? 'block' : 'none';
+    const counter = document.getElementById('fbLightboxCounter');
+    counter.style.display = hasMany ? 'block' : 'none';
+    counter.textContent = (fbLightboxIndex + 1) + ' / ' + fbLightboxImages.length;
+}
+
+function openFbLightbox(images, startIndex = 0) {
+    fbLightboxImages = Array.isArray(images) ? images : [images];
+    fbLightboxIndex = startIndex;
+    updateFbLightbox();
     document.getElementById('fbLightbox').classList.add('open');
+}
+
+function prevFbPhoto(e) {
+    if (e) e.stopPropagation();
+    if (fbLightboxImages.length <= 1) return;
+    fbLightboxIndex = (fbLightboxIndex - 1 + fbLightboxImages.length) % fbLightboxImages.length;
+    updateFbLightbox();
+}
+
+function nextFbPhoto(e) {
+    if (e) e.stopPropagation();
+    if (fbLightboxImages.length <= 1) return;
+    fbLightboxIndex = (fbLightboxIndex + 1) % fbLightboxImages.length;
+    updateFbLightbox();
 }
 
 function closeFbLightbox() {
     document.getElementById('fbLightbox').classList.remove('open');
 }
+
+document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('fbLightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeFbLightbox();
+    if (e.key === 'ArrowLeft') prevFbPhoto();
+    if (e.key === 'ArrowRight') nextFbPhoto();
+});
 
 function focusCommentInput(postId) {
     const input = document.getElementById('comment-input-' + postId);
