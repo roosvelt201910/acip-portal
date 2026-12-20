@@ -127,6 +127,31 @@ $router->get('/galeria/captcha', function() {
     $controller->captcha();
 });
 
+// Admin Galería
+$router->get('/admin/galeria', function() {
+    require APP_PATH . '/Controllers/Admin/GaleriaController.php';
+    $controller = new AdminGaleriaController();
+    $controller->index();
+});
+
+$router->post('/admin/galeria/crear', function() {
+    require APP_PATH . '/Controllers/Admin/GaleriaController.php';
+    $controller = new AdminGaleriaController();
+    $controller->store();
+});
+
+$router->post('/admin/galeria/toggle/{id}', function($id) {
+    require APP_PATH . '/Controllers/Admin/GaleriaController.php';
+    $controller = new AdminGaleriaController();
+    $controller->toggle($id);
+});
+
+$router->post('/admin/galeria/eliminar/{id}', function($id) {
+    require APP_PATH . '/Controllers/Admin/GaleriaController.php';
+    $controller = new AdminGaleriaController();
+    $controller->delete($id);
+});
+
 // Programas de estudio
 $router->get('/programas', function() {
     require APP_PATH . '/Controllers/ProgramasController.php';

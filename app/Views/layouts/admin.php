@@ -256,6 +256,10 @@
                     <i class="fas fa-calendar"></i>
                     <span>Eventos</span>
                 </a>
+                <a href="<?= url('admin/galeria') ?>" class="menu-item <?= ($currentPage ?? '') === 'galeria' ? 'active' : '' ?>">
+                    <i class="fas fa-images"></i>
+                    <span>Galería</span>
+                </a>
                 <a href="<?= url('admin/documentos') ?>" class="menu-item <?= ($currentPage ?? '') === 'documentos' ? 'active' : '' ?>">
                     <i class="fas fa-folder"></i>
                     <span>Documentos</span>
